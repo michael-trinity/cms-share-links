@@ -1,0 +1,14 @@
+{
+    "name": "share_links",
+    "description": "Share links under posts and pages: X, Bluesky, LinkedIn, Facebook, email and copy link, as plain links with no third-party scripts.",
+    "version": "1.0.0",
+    "cms": ">=1.4.0, <2.0.0",
+    "bundles": ["site"],
+    "env": {
+        "SHARE_LINKS_ENABLED": {
+            "default": "true",
+            "description": "Show share links under the content types chosen in Admin → Settings → Share links."
+        }
+    },
+    "tables": []
+}
