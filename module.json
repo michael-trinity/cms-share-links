@@ -1,8 +1,9 @@
 {
     "name": "share_links",
     "description": "Share links under posts and pages: X, Bluesky, LinkedIn, Facebook, email and copy link, as plain links with no third-party scripts.",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "cms": ">=2.0.0, <3.0.0",
+    "requires": ["pages"],
     "bundles": ["site"],
     "env": {
         "SHARE_LINKS_ENABLED": {

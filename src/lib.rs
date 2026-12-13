@@ -6,10 +6,10 @@
 use laravel::config::{Config, Section};
 use serde_json::json;
 
-use cms_kernel::models::Page;
 use cms_kernel::modules::{Extensions, Module, SectionFuture, Setting, settings};
-use cms_kernel::pages::PageHooks;
-use cms_kernel::support::content_types;
+use cms_module_pages::hooks::PageHooks;
+use cms_module_pages::models::Page;
+use cms_module_pages::support::content_types;
 
 pub static MODULE: ShareLinks = ShareLinks;
 
