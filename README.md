@@ -10,4 +10,6 @@ Staff choose the content types (posts by default) and the networks under Admin â
 npm run module:add github:michael-trinity/cms-share-links
 ```
 
+Version 2 is for CMS 2.0 and later. On CMS 1.x, add version 1: `npm run module:add github:michael-trinity/cms-share-links#v1.0.0`.
+
 `SHARE_LINKS_ENABLED=false` switches it off.

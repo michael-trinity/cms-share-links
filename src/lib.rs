@@ -7,7 +7,8 @@ use laravel::config::{Config, Section};
 use serde_json::json;
 
 use cms_kernel::models::Page;
-use cms_kernel::modules::{Module, SectionFuture, Setting, settings};
+use cms_kernel::modules::{Extensions, Module, SectionFuture, Setting, settings};
+use cms_kernel::pages::PageHooks;
 use cms_kernel::support::content_types;
 
 pub static MODULE: ShareLinks = ShareLinks;
@@ -43,10 +44,16 @@ impl Module for ShareLinks {
         config.section::<ShareLinksConfig>().enabled
     }
 
+    fn extend(&'static self, extensions: &mut Extensions) {
+        extensions.add::<dyn PageHooks>(self);
+    }
+
     fn settings(&self) -> &'static [Setting] {
         SETTINGS
     }
+}
 
+impl PageHooks for ShareLinks {
     fn page_section<'a>(&'a self, page: &'a Page) -> SectionFuture<'a> {
         Box::pin(async move {
             if !page.is_live() {
